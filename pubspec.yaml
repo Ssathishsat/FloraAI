@@ -1,0 +1,66 @@
+name: flora_ai
+description: FloraAI - AI-Powered Universal Plant Identification & Intelligent Plant Assistant
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.6.1
+
+  # Navigation
+  go_router: ^14.8.1
+
+  # Networking
+  dio: ^5.7.0
+
+  # Image handling
+  image_picker: ^1.1.2
+  cached_network_image: ^3.4.1
+
+  # Storage & Auth
+  flutter_secure_storage: ^9.2.2
+  shared_preferences: ^2.3.3
+
+  # UI & Animations
+  shimmer: ^3.0.0
+  google_fonts: ^6.2.1
+
+  # Speech & TTS
+  speech_to_text: ^7.0.0
+  flutter_tts: ^4.2.0
+
+  # Localization
+  intl: ^0.20.0
+
+  # Utilities
+  path_provider: ^2.1.5
+  permission_handler: ^11.3.1
+  url_launcher: ^6.3.1
+  connectivity_plus: ^6.1.4
+  uuid: ^4.5.1
+  logger: ^2.5.0
+  equatable: ^2.0.7
+  flutter_markdown: ^0.7.4+1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/animations/
+    - assets/fonts/

@@ -1,0 +1,45 @@
+version: "3.9"
+
+services:
+  # ── PostgreSQL ──────────────────────────────────────────────────────────────
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: floraai_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: floraai
+      POSTGRES_PASSWORD: floraai
+      POSTGRES_DB: floraai
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U floraai"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── FloraAI Backend ─────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ../backend
+      dockerfile: ../docker/Dockerfile.backend
+    container_name: floraai_backend
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://floraai:floraai@db:5432/floraai
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ../knowledge_base:/app/knowledge_base:ro
+      - chroma_data:/app/chroma_db
+
+volumes:
+  pgdata:
+  chroma_data:
